@@ -1,0 +1,111 @@
+import random 
+def calculate_change(paid, price):
+    return paid - price
+
+
+TICKET_PRICE = 30
+
+print("===== PARKING TICKET PAYMENT HELPER =====")
+print("Create an account or log in before purchasing a parking ticket.")
+print("Accepted payment: 1, 5, 10, or 25 units; check; credit; or debit.\n")
+
+while True:
+    account_status = input("Do you have an account? (yes/no): ").strip().lower()
+    if account_status in ("yes", "no"):
+        break
+    print("Invalid input. Please enter 'yes' or 'no'.")
+
+if account_status == "no":
+    print("Please create an account to proceed with the payment.")
+    registration_number = input("Enter your vehicle registration number: ").strip()
+    email_address = input("Enter your email address: ").strip()
+    secure_number = input("Enter a secure number (4 digits): ").strip()
+    phone_number = input("Enter your phone number: ").strip()
+    print(f"Account created successfully for {registration_number} with email {email_address}.\n")
+else:
+    print("Please log in to your account to proceed with the payment.")
+    registration_number = input("Enter your vehicle registration number: ").strip()
+    email_address = input("Enter your email address: ").strip()
+    secure_number = input("Enter your secure number (4 digits): ").strip()
+    print(f"Logged in successfully for {registration_number} with email {email_address}.\n")
+
+print("We have the following item available:")
+print("1. Parking Ticket - 30 units")
+while True:
+    option = input("Do you want to pay for your parking ticket? (yes/no): ").strip().lower()
+    if option == "no":
+        print("Thank you for visiting. Have a great day!")
+        raise SystemExit
+    if option != "yes":
+        print("Invalid input. Please enter 'yes' or 'no'.")
+        continue
+
+    choice = input("Please select an item (1): ").strip()
+    if choice == "1":
+        break
+    print(f"Invalid choice. Please select a valid item. The ticket costs {TICKET_PRICE} units.")
+
+while True:
+    payment_method = input("Please select a payment method (coins/check/credit/debit): ").strip().lower()
+    if payment_method in ("coins", "check", "credit", "debit"):
+        break
+    print("Invalid payment method. Please choose coins, check, credit, or debit.")
+
+if payment_method == "coins":
+    print("You have selected to pay with coins.")
+    print("Accepted coins: 1, 5, 10, 25\n")
+elif payment_method == "check":
+    check_number = input("Please enter your check number: ").strip()
+    print(f"Check number {check_number} accepted. Processing payment...\n")
+else:
+    print("You have selected to pay with a credit or debit card.")
+
+if payment_method == "coins":
+    total_inserted = 0
+    coins_inserted = 0
+
+    while True:
+        try:
+            coin = int(input("Insert a coin (1, 5, 10, or 25): ").strip())
+        except ValueError:
+            print("Invalid coin, try again!\n")
+            continue
+
+        if coin not in (1, 5, 10, 25):
+            print("Invalid coin, try again!\n")
+            continue
+
+        total_inserted += coin
+        coins_inserted += 1
+        money_remaining = TICKET_PRICE - total_inserted
+        print(f"Inserted {coin}. Total so far: {total_inserted} units.")
+        print(f"Money remaining: {max(money_remaining, 0)} units.\n")
+
+        if total_inserted >= TICKET_PRICE:
+            print("Enough money inserted!\n")
+            break
+
+    change_due = calculate_change(total_inserted, TICKET_PRICE)
+else:
+    total_inserted = TICKET_PRICE
+    coins_inserted = 0
+    change_due = 0
+
+print("Printing your parking ticket...")
+if change_due > 0:
+    print(f"Here is your change: {change_due} units.")
+
+print("\n===== PAYMENT SUMMARY =====")
+print("Ticket Price:", TICKET_PRICE)
+print("Coins Inserted:", coins_inserted)
+print("Total Paid:", total_inserted)
+print("Change Given:", change_due)
+if payment_method == "coins":
+    print("Payment Method: Coins")
+else:
+    print(f"Payment Method: {payment_method.capitalize()}")
+if payment_method == "credit" or payment_method == "debit":
+    random_number = random.randint(1000, 9999)
+    print(f"Transaction ID: {random_number}")
+print("===========================")
+print("Parking ticket payment complete!")

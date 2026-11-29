@@ -2,6 +2,7 @@ def calculate_change(paid, price):
     change = paid - price
     return change
 
+
 snack1_price = 25
 snack2_price = 30
 drink1_price = 20
@@ -28,24 +29,26 @@ while True:
 print(f"This snack costs {snack_price} units.")
 print("Accepted coins: 1, 5, 10, 25 units\n")
 
-
 total_inserted = 0
 coins_inserted = 0
 money_remaining = snack_price - total_inserted
 
 while True:
     coin = int(input("Insert a coin (1, 5, 10, 25): "))
-    if coin != 1 and coin !=5 and coin != 10 and coin != 25:
+    if coin not in (1, 5, 10, 25):
         print("Invalid coin. Please insert a valid coin.")
         continue
+
     total_inserted += coin
     coins_inserted += 1
     money_remaining = snack_price - total_inserted
     print(f"Inserted: {coin}. Total so far: {total_inserted} units.")
     print(f"Money remaining: {money_remaining} units.\n")
+
     if total_inserted >= snack_price:
         print("Enough money inserted!\n")
         break
+
 change_due = calculate_change(total_inserted, snack_price)
 print("Dispensing snack...")
 if change_due == 0:
